@@ -1,0 +1,12 @@
+{
+  "itemGroup.rynosextras": "Ryno's Extras",
+
+  "rynosextras.configuration.title": "Ryno's Extras Configs",
+  "rynosextras.configuration.section.rynosextras.common.toml": "Ryno's Extras Configs",
+  "rynosextras.configuration.section.rynosextras.common.toml.title": "Ryno's Extras Configs",
+  "rynosextras.configuration.items": "Item List",
+
+  "item.rynosextras.bionic_arm": "Bionic Arm",
+  "key.rynosextras.bionic_fire": "Fire Bionic Offhand",
+  "key.categories.rynosextras": "Rynos Extras Keybinds"
+}
