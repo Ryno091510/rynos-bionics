@@ -36,7 +36,8 @@ displayName="${mod_name}" #mandatory
 #displayURL="https://change.me.to.your.mods.homepage.example.invalid/" #optional
 
 # A file name (in the root of the mod JAR) containing a logo for display
-#logoFile="examplemod.png" #optional
+logoFile="logo.png"
+logoBlur=false
 
 # A text field displayed in the mod UI
 #credits="" #optional
@@ -46,7 +47,23 @@ authors="RynoTime"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-Example mod description.
+§b§lRyno's Bionics§r
+§7This mod adds a few different items, such as a bionic arm with many uses, and will eventually add bionic armor with special abilities.§r
+
+§3§lThe Bionic Arm§r
+§fThe bionic arm has three modes (§bCannon§f, §bShield§f, and §bThruster§f) that can be cycled between at the press of a key.§r
+
+§e§l• Cannon Mode§r
+§7Fires a charged-up explosive fireball towards a target. Explodes with more power and speed the longer it is charged.§r
+
+§e§l• Shield Mode§r
+§7Activates an energy shield that blocks projectiles and attacks just like a standard shield.§r
+
+§e§l• Thruster Mode§r
+§7Emits a pulse that blasts the player in the opposite direction and sets entities in front of it on fire. Holds 2 charges (15s recharge per charge).§r
+
+§a§lFully Configurable!§r
+§7Damages, cooldowns, and other values can be configured to be stronger or weaker to fit your balance preferences.§r
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
