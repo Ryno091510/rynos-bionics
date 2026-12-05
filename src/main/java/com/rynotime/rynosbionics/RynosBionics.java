@@ -37,7 +37,7 @@ public class RynosBionics {
             properties -> new BionicArmItem(properties
                     .stacksTo(1)
                     .component(ModDataComponents.ARM_MODE.get(), ArmMode.CANNON)
-                    .component(ModDataComponents.THRUSTER_CHARGES, 2)
+                    .component(ModDataComponents.THRUSTER_CHARGES, Integer.MAX_VALUE)
                     .component(ModDataComponents.THRUSTER_RECHARGE_TICKS, 0)
                     .component(ModDataComponents.SHIELD_COOLDOWN_TICKS, 0)
                     .component(ModDataComponents.MODE_SWITCH_COOLDOWN_TICKS, 0)));

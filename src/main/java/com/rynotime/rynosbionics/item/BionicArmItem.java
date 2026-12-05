@@ -28,15 +28,12 @@ public class BionicArmItem extends Item {
         super(properties);
     }
 
-    public static final int MAX_THRUSTER_CHARGES = 2;
-    public static final int RECHARGE_TIME_TICKS = 300; // 15 seconds
-
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-        var shieldConfig = ServerConfig.INSTANCE.arm.shield;
+        var armConfig = ServerConfig.INSTANCE.arm;
         if (!level.isClientSide() && entity instanceof Player player) {
             if (getMode(stack) == ArmMode.SHIELD && player.getCooldowns().isOnCooldown(this)
-                    && shieldConfig.stunBehavior != StunBehaviors.STUN_FULL_ARM) {
+                    && armConfig.shield.stunBehavior != StunBehaviors.STUN_FULL_ARM) {
                 // Check if the cooldown is longer than your normal 20-tick Cannon/Thruster
                 // cooldowns
                 int cooldownTicks = getRemainingCooldownTicks(player, this);
@@ -44,9 +41,9 @@ public class BionicArmItem extends Item {
                 if (cooldownTicks > 30) {
                     player.getCooldowns().removeCooldown(this);
 
-                    if (shieldConfig.stunBehavior == StunBehaviors.STUN_SHIELD_ONLY) {
+                    if (armConfig.shield.stunBehavior == StunBehaviors.STUN_SHIELD_ONLY) {
                         stack.set(ModDataComponents.SHIELD_COOLDOWN_TICKS,
-                                (shieldConfig.stunCooldownTicks == 0 ? cooldownTicks : shieldConfig.stunCooldownTicks));
+                                (armConfig.shield.stunCooldownTicks == 0 ? cooldownTicks : armConfig.shield.stunCooldownTicks));
                     }
                 }
             }
@@ -56,10 +53,10 @@ public class BionicArmItem extends Item {
                 stack.set(ModDataComponents.SHIELD_COOLDOWN_TICKS, shieldCooldown - 1);
             }
 
-            int charges = stack.getOrDefault(ModDataComponents.THRUSTER_CHARGES, MAX_THRUSTER_CHARGES);
-            if (charges < MAX_THRUSTER_CHARGES) {
+            int charges = stack.getOrDefault(ModDataComponents.THRUSTER_CHARGES, armConfig.thruster.maxCharges);
+            if (charges < armConfig.thruster.maxCharges) {
                 int ticks = stack.getOrDefault(ModDataComponents.THRUSTER_RECHARGE_TICKS, 0) + 1;
-                if (ticks >= RECHARGE_TIME_TICKS) {
+                if (ticks >= armConfig.thruster.reloadTicks) {
                     stack.set(ModDataComponents.THRUSTER_CHARGES, charges + 1);
                     stack.set(ModDataComponents.THRUSTER_RECHARGE_TICKS, 0);
                 } else {
@@ -67,8 +64,8 @@ public class BionicArmItem extends Item {
                 }
             }
 
-            if (charges > MAX_THRUSTER_CHARGES) {
-                stack.set(ModDataComponents.THRUSTER_CHARGES, MAX_THRUSTER_CHARGES);
+            if (charges > armConfig.thruster.maxCharges) {
+                stack.set(ModDataComponents.THRUSTER_CHARGES, armConfig.thruster.maxCharges);
                 stack.set(ModDataComponents.THRUSTER_RECHARGE_TICKS, 0);
             }
         }
@@ -132,29 +129,31 @@ public class BionicArmItem extends Item {
 
     @Override
     public boolean isBarVisible(ItemStack stack) {
+        var armConfig = ServerConfig.INSTANCE.arm;
         ArmMode mode = getMode(stack);
         if (mode == ArmMode.SHIELD) {
             return stack.getOrDefault(ModDataComponents.SHIELD_COOLDOWN_TICKS, 0) > 0;
         }
         if (mode == ArmMode.THRUSTER) {
-            int charges = stack.getOrDefault(ModDataComponents.THRUSTER_CHARGES, MAX_THRUSTER_CHARGES);
-            return charges < MAX_THRUSTER_CHARGES; // Visible whenever recharging
+            int charges = stack.getOrDefault(ModDataComponents.THRUSTER_CHARGES, armConfig.thruster.maxCharges);
+            return charges < armConfig.thruster.maxCharges; // Visible whenever recharging
         }
         return false;
     }
 
     @Override
     public int getBarWidth(ItemStack stack) {
+        var armConfig = ServerConfig.INSTANCE.arm;
         ArmMode mode = getMode(stack);
         if (mode == ArmMode.SHIELD) {
             int remaining = stack.getOrDefault(ModDataComponents.SHIELD_COOLDOWN_TICKS, 0);
             return Math.round(13.0F * (1.0F - (remaining / 100.0F)));
         }
         if (mode == ArmMode.THRUSTER) {
-            int charges = stack.getOrDefault(ModDataComponents.THRUSTER_CHARGES, MAX_THRUSTER_CHARGES);
+            int charges = stack.getOrDefault(ModDataComponents.THRUSTER_CHARGES, armConfig.thruster.maxCharges);
             int ticks = stack.getOrDefault(ModDataComponents.THRUSTER_RECHARGE_TICKS, 0);
-            float totalProgress = (charges * RECHARGE_TIME_TICKS + ticks)
-                    / (float) (MAX_THRUSTER_CHARGES * RECHARGE_TIME_TICKS);
+            float totalProgress = (charges * armConfig.thruster.reloadTicks + ticks)
+                    / (float) (armConfig.thruster.maxCharges * armConfig.thruster.reloadTicks);
             return Math.round(13.0F * totalProgress);
         }
         return 0;
@@ -162,12 +161,13 @@ public class BionicArmItem extends Item {
 
     @Override
     public int getBarColor(ItemStack stack) {
+        var armConfig = ServerConfig.INSTANCE.arm;
         ArmMode mode = getMode(stack);
         if (mode == ArmMode.SHIELD) {
             return 0xFF5555; // Red for broken shield
         }
         if (mode == ArmMode.THRUSTER) {
-            int charges = stack.getOrDefault(ModDataComponents.THRUSTER_CHARGES, MAX_THRUSTER_CHARGES);
+            int charges = stack.getOrDefault(ModDataComponents.THRUSTER_CHARGES, armConfig.thruster.maxCharges);
             return (charges >= 1) ? 0x00E5FF : 0xFF8800; // Cyan if 1+ charge is usable, Orange if completely empty
         }
         return super.getBarColor(stack);

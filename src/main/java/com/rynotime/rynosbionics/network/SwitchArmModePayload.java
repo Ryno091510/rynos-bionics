@@ -1,6 +1,7 @@
 package com.rynotime.rynosbionics.network;
 
 import com.rynotime.rynosbionics.RynosBionics;
+import com.rynotime.rynosbionics.config.ServerConfig;
 import com.rynotime.rynosbionics.item.ArmMode;
 import com.rynotime.rynosbionics.registry.ModDataComponents;
 
@@ -23,8 +24,6 @@ public record SwitchArmModePayload() implements CustomPacketPayload {
     public static final StreamCodec<ByteBuf, SwitchArmModePayload> CODEC =
         StreamCodec.unit(new SwitchArmModePayload());
 
-    public static final int MODE_SWITCH_COOLDOWN = 20;
-
     @Override
     public Type<? extends CustomPacketPayload> type() {
         return TYPE;
@@ -32,6 +31,7 @@ public record SwitchArmModePayload() implements CustomPacketPayload {
 
     public static void handleServer(final SwitchArmModePayload payload, final IPayloadContext context) {
         context.enqueueWork(() -> {
+            var armConfig = ServerConfig.INSTANCE.arm;
             if (context.player() instanceof ServerPlayer player) {
                 var launcherItem = RynosBionics.BIONIC_ARM.get();
                 ItemStack offhand = player.getItemInHand(InteractionHand.OFF_HAND);
@@ -54,7 +54,7 @@ public record SwitchArmModePayload() implements CustomPacketPayload {
                     player.level().playSound(null, player.blockPosition(),
                         SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.6F, 1.4F);
                     
-                    player.getCooldowns().addCooldown(launcherItem, MODE_SWITCH_COOLDOWN);
+                    player.getCooldowns().addCooldown(launcherItem, armConfig.modeSwitchSpeed);
                 }
             }
         });

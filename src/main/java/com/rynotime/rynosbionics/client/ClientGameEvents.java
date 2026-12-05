@@ -275,9 +275,10 @@ public class ClientGameEvents {
             case SHIELD -> {
             }
             case THRUSTER -> {
+                var thrusterConfig = ServerConfig.INSTANCE.arm.thruster;
                 if (offhandClickApproved && !player.getCooldowns().isOnCooldown(offhand.getItem())) {
                     int charges = offhand.getOrDefault(ModDataComponents.THRUSTER_CHARGES,
-                            BionicArmItem.MAX_THRUSTER_CHARGES);
+                            thrusterConfig.maxCharges);
                     if (charges > 0 || player.getAbilities().instabuild) {
                         PacketDistributor.sendToServer(new FireThrusterPayload());
                         triggerArmRecoil(player.getId());

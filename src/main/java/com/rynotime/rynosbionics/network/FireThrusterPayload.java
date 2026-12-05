@@ -26,6 +26,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 import java.util.Optional;
 
 import com.rynotime.rynosbionics.RynosBionics;
+import com.rynotime.rynosbionics.config.ServerConfig;
 import com.rynotime.rynosbionics.item.ArmMode;
 import com.rynotime.rynosbionics.item.BionicArmItem;
 import com.rynotime.rynosbionics.registry.ModAttachments;
@@ -52,6 +53,7 @@ public record FireThrusterPayload() implements CustomPacketPayload {
 
     public static void handleServer(final FireThrusterPayload payload, final IPayloadContext context) {
         context.enqueueWork(() -> {
+            var thrusterConfig = ServerConfig.INSTANCE.arm.thruster;
             if (context.player() instanceof ServerPlayer player) {
                 var launcherItem = RynosBionics.BIONIC_ARM.get();
                 ItemStack offhandStack = player.getOffhandItem();
@@ -61,7 +63,7 @@ public record FireThrusterPayload() implements CustomPacketPayload {
                         return;
                     }
 
-                    int charges = offhandStack.getOrDefault(ModDataComponents.THRUSTER_CHARGES, BionicArmItem.MAX_THRUSTER_CHARGES);
+                    int charges = offhandStack.getOrDefault(ModDataComponents.THRUSTER_CHARGES, thrusterConfig.maxCharges);
                     if (charges <= 0 && !player.getAbilities().instabuild) {
                         return;
                     }
@@ -70,7 +72,7 @@ public record FireThrusterPayload() implements CustomPacketPayload {
                     if (!player.getAbilities().instabuild) {
                         offhandStack.set(ModDataComponents.THRUSTER_CHARGES, charges - 1);
                     }
-                    player.getCooldowns().addCooldown(launcherItem, 10);
+                    player.getCooldowns().addCooldown(launcherItem, thrusterConfig.cooldownTicks);
 
                     ServerLevel level = player.serverLevel();
 

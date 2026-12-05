@@ -29,17 +29,31 @@ public class ServerConfig {
     public static class Arm {
         public final Cannon cannon;
         public final Shield shield;
+        public final Thruster thruster;
+
+        private final ModConfigSpec.IntValue modeSwitchSpeedTicksConfig;
+
+        public int modeSwitchSpeed;
 
         private Arm(ModConfigSpec.Builder builder) {
             builder.push("Arm");
             this.cannon = new Cannon(builder);
             this.shield = new Shield(builder);
+            this.thruster = new Thruster(builder);
+
+            this.modeSwitchSpeedTicksConfig = builder
+                        .comment("Delay between switching arm modes")
+                        .translation("rynosbionics.configuration.armModeSwitchSpeed")
+                        .defineInRange("armModeSwitchSpeed", 20, 0, 200);
             builder.pop();
         }
 
         private void bake() {
             this.cannon.bake();
             this.shield.bake();
+            this.thruster.bake();
+
+            this.modeSwitchSpeed = modeSwitchSpeedTicksConfig.get();
         }
 
         public static class Cannon {
@@ -167,6 +181,56 @@ public class ServerConfig {
                 this.stunBehavior = this.stunBehaviorConfig.get();
 
                 this.stunCooldownTicks = this.stunCooldownTicksConfig.get();
+            }
+        }
+    
+        public static class Thruster {
+            private final ModConfigSpec.IntValue maxChargesConfig;
+            
+            private final ModConfigSpec.IntValue reloadTicksConfig;
+
+            private final ModConfigSpec.IntValue cooldownTicksConfig;
+            
+            private final ModConfigSpec.BooleanValue setFireConfig;
+
+
+            public int maxCharges;
+            public int reloadTicks;
+            public int cooldownTicks;
+            public boolean setFire;
+
+            private Thruster(ModConfigSpec.Builder builder) {
+                builder.push("Thruster");
+
+                this.maxChargesConfig = builder
+                        .comment("Maximum charges the arm can store")
+                        .translation("rynosbionics.configuration.thrusterMaxCharges")
+                        .defineInRange("thrusterMaxCharges", 2, 0, 32);
+
+                this.reloadTicksConfig = builder
+                        .comment("Thruster charge reload in ticks")
+                        .translation("rynosbionics.configuration.thrusterReloadTicks")
+                        .defineInRange("thrusterReloadTicks", 300, 0, 72000);
+                
+                this.cooldownTicksConfig = builder
+                        .comment("Thruster cooldown in ticks")
+                        .translation("rynosbionics.configuration.thrusterCooldownTicks")
+                        .defineInRange("thrusterCooldownTicks", 10, 0, 72000);
+                
+                this.setFireConfig = builder
+                        .comment("Should the thruster set fire to entities in it's blast area?")
+                        .translation("rynosbionics.configuration.thrusterSetFire")
+                        .define("thrusterSetFire", true);
+
+                builder.pop();
+            }
+            
+            private void bake() {
+                this.maxCharges = this.maxChargesConfig.get();
+                this.reloadTicks = this.reloadTicksConfig.get();
+                this.cooldownTicks = this.cooldownTicksConfig.get();
+
+                this.setFire = this.setFireConfig.get();
             }
         }
     }

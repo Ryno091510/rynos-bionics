@@ -1,29 +1,36 @@
 {
-  "itemGroup.rynosbionics": "Ryno's Bionics",
+    "itemGroup.rynosbionics": "Ryno's Bionics",
+    "rynosbionics.configuration.title": "Ryno's Bionics Configs",
+    "rynosbionics.configuration.section.rynosbionics.server.toml": "Server Settings",
+    "rynosbionics.configuration.section.rynosbionics.server.toml.title": "Server Settings",
 
-  "rynosbionics.configuration.title": "Ryno's Bionics Configs",
-  "rynosbionics.configuration.section.rynosbionics.server.toml": "Server Settings",
-  "rynosbionics.configuration.section.rynosbionics.server.toml.title": "Server Settings",
+    "rynosbionics.configuration.Arm": "Bionic Arm",
 
-  "rynosbionics.configuration.Arm": "Bionic Arm",
+        "rynosbionics.configuration.armModeSwitchSpeed": "Mode Switch Cooldown",
 
-  "rynosbionics.configuration.Cannon": "Cannon Mode",
-  "rynosbionics.configuration.cannonMinDirectDamage": "Min Direct Damage",
-  "rynosbionics.configuration.cannonMaxDirectDamage": "Max Direct Damage",
-  "rynosbionics.configuration.cannonMinExplosionDamage": "Min Explosion Damage",
-  "rynosbionics.configuration.cannonMaxExplosionDamage": "Max Explosion Damage",
-  "rynosbionics.configuration.cannonSetFire": "Set Fire to Terrain",
-  "rynosbionics.configuration.cannonFullChargeTicks": "Full Charge Time (Ticks)",
-  "rynosbionics.configuration.cannonCooldownTicks": "Launch Cooldown (Ticks)",
+        "rynosbionics.configuration.Cannon": "Cannon Mode",
+            "rynosbionics.configuration.cannonMinDirectDamage": "Min Direct Damage",
+            "rynosbionics.configuration.cannonMaxDirectDamage": "Max Direct Damage",
+            "rynosbionics.configuration.cannonMinExplosionDamage": "Min Explosion Damage",
+            "rynosbionics.configuration.cannonMaxExplosionDamage": "Max Explosion Damage",
+            "rynosbionics.configuration.cannonSetFire": "Set Fire to Terrain",
+            "rynosbionics.configuration.cannonFullChargeTicks": "Full Charge Time (Ticks)",
+            "rynosbionics.configuration.cannonCooldownTicks": "Launch Cooldown (Ticks)",
 
-  "rynosbionics.configuration.Shield": "Shield Mode",
-  "rynosbionics.configuration.shieldStunBehavior": "Stun Behavior",
-  "rynosbionics.configuration.shieldStunBehavior.noStun": "No Stun",
-  "rynosbionics.configuration.shieldStunBehavior.stunShieldOnly": "Stun Shield Only",
-  "rynosbionics.configuration.shieldStunBehavior.stunFullArm": "Stun Full Arm",
-  "rynosbionics.configuration.shieldStunCooldownTicks": "Stun Cooldown (Ticks)",
+        "rynosbionics.configuration.Shield": "Shield Mode",
+            "rynosbionics.configuration.shieldStunBehavior": "Stun Behavior",
+            "rynosbionics.configuration.shieldStunBehavior.noStun": "No Stun",
+            "rynosbionics.configuration.shieldStunBehavior.stunShieldOnly": "Stun Shield Only",
+            "rynosbionics.configuration.shieldStunBehavior.stunFullArm": "Stun Full Arm",
+            "rynosbionics.configuration.shieldStunCooldownTicks": "Stun Cooldown (Ticks)",
 
-  "item.rynosbionics.bionic_arm": "Bionic Arm",
-  "key.categories.rynosbionics": "Ryno's Bionics Keybinds",
-  "key.rynosbionics.switch_arm_mode": "Switch Arm Mode"
+        "rynosbionics.configuration.Thruster": "Thruster Mode",
+            "rynosbionics.configuration.thrusterMaxCharges": "Maximum Thruster Charges",
+            "rynosbionics.configuration.thrusterReloadTicks": "Charge Reload (Ticks)",
+            "rynosbionics.configuration.thrusterCooldownTicks": "Fire Cooldown (Ticks)",
+            "rynosbionics.configuration.thrusterSetFire": "Set Fire to Entities",
+
+    "item.rynosbionics.bionic_arm": "Bionic Arm",
+    "key.categories.rynosbionics": "Ryno's Bionics Keybinds",
+    "key.rynosbionics.switch_arm_mode": "Switch Arm Mode"
 }
