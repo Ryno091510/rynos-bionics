@@ -155,10 +155,14 @@ public class ServerConfig {
 
             private final ModConfigSpec.IntValue stunCooldownTicksConfig;
 
+            private final ModConfigSpec.IntValue damageReflectPctConfig;
+
             // Runtime variables
             public StunBehaviors stunBehavior;
 
             public int stunCooldownTicks;
+
+            public int damageReflectPct;
 
             private Shield(ModConfigSpec.Builder builder) {
                 builder.push("Shield");
@@ -173,6 +177,12 @@ public class ServerConfig {
                                 "Cooldown when the shield is stunned (use 0 to take the default stun cooldown for the weapon,only used when the stun behavior is set to 'Stun Shield Only')")
                         .translation("rynosbionics.configuration.shieldStunCooldownTicks")
                         .defineInRange("shieldStunCooldownTicks", 0, 0, 72000);
+                
+                this.damageReflectPctConfig = builder
+                        .comment(
+                                "Percentage of damage reflected by the shield (An input of X results in X% of damage getting reflected)")
+                        .translation("rynosbionics.configuration.shieldReflectPct")
+                        .defineInRange("shieldReflectPct", 50, 0, 400);
 
                 builder.pop();
             }
@@ -181,6 +191,8 @@ public class ServerConfig {
                 this.stunBehavior = this.stunBehaviorConfig.get();
 
                 this.stunCooldownTicks = this.stunCooldownTicksConfig.get();
+
+                this.damageReflectPct = this.damageReflectPctConfig.get();
             }
         }
     

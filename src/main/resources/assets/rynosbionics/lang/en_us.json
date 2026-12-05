@@ -29,6 +29,7 @@
             "rynosbionics.configuration.thrusterReloadTicks": "Charge Reload (Ticks)",
             "rynosbionics.configuration.thrusterCooldownTicks": "Fire Cooldown (Ticks)",
             "rynosbionics.configuration.thrusterSetFire": "Set Fire to Entities",
+            "rynosbionics.configuration.shieldReflectPct": "Damage Reflection %",
 
     "item.rynosbionics.bionic_arm": "Bionic Arm",
     "key.categories.rynosbionics": "Ryno's Bionics Keybinds",
