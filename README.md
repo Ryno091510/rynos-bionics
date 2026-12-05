@@ -1,25 +1,17 @@
+# Ryno's Bionics
+This mod adds a few different items, such as a bionic arm with many uses, and will eventually add bionic armor with special abilities.
 
-Installation information
-=======
+---
+## The Bionic Arm
+The bionic arm has three modes (Cannon, Shield, and Thruster) that can be cycled between at the press of a key.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+### Cannon Mode
+In Cannon mode, the arm can fire a charged-up explosive fireball towards a target. The fireball will explode with more power and speed the longer it is charged.
+### Shield Mode
+In Shield mode, the arm activates an energy shield that blocks projectiles and attacks just as a standard shield does.
+### Thruster Mode
+When used in Thruster mode, the arm will emit a pulse, blasting the player in the opposite direction and setting any entities in front of it on fire. The arm has two charges in this mode, and recharges a single charge in 15 seconds.
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
-
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
-
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
-
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+---
+### Fully Configurable!!
+Damages, cooldowns, and other values can be configured to be stronger or weaker depending on how you would like to balance the mod!
