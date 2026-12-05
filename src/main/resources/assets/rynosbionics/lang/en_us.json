@@ -1,0 +1,21 @@
+{
+  "itemGroup.rynosbionics": "Ryno's Bionics",
+
+  "rynosbionics.configuration.title": "Ryno's Bionics Configs",
+  "rynosbionics.configuration.section.rynosbionics.server.toml": "Server Settings",
+  "rynosbionics.configuration.section.rynosbionics.server.toml.title": "Server Settings",
+
+  "rynosbionics.configuration.Arm": "Bionic Arm",
+  "rynosbionics.configuration.Cannon": "Cannon Mode",
+  "rynosbionics.configuration.cannonMinDirectDamage": "Min Direct Damage",
+  "rynosbionics.configuration.cannonMaxDirectDamage": "Max Direct Damage",
+  "rynosbionics.configuration.cannonMinExplosionDamage": "Min Explosion Damage",
+  "rynosbionics.configuration.cannonMaxExplosionDamage": "Max Explosion Damage",
+  "rynosbionics.configuration.cannonSetFire": "Set Fire to Terrain",
+  "rynosbionics.configuration.cannonFullChargeTicks": "Full Charge Time (Ticks)",
+  "rynosbionics.configuration.cannonCooldownTicks": "Launch Cooldown (Ticks)",
+
+  "item.rynosbionics.bionic_arm": "Bionic Arm",
+  "key.rynosbionics.switch_arm_mode": "Switch Arm Mode",
+  "key.categories.rynosbionics": "Ryno's Bionics Keybinds"
+}
