@@ -37,62 +37,75 @@ public class ServerConfig {
         }
 
         public static class Cannon {
-            private final ModConfigSpec.DoubleValue minDirectDamage;
-            private final ModConfigSpec.DoubleValue maxDirectDamage;
-            private final ModConfigSpec.DoubleValue minExplosionDamage;
-            private final ModConfigSpec.DoubleValue maxExplosionDamage;
-            private final ModConfigSpec.BooleanValue setFire;
-            private final ModConfigSpec.IntValue fullChargeTicks;
-            private final ModConfigSpec.IntValue cooldownTicks;
+            private final ModConfigSpec.DoubleValue minDirectDamageConfig;
+            private final ModConfigSpec.DoubleValue maxDirectDamageConfig;
+            private final ModConfigSpec.DoubleValue minExplosionDamageConfig;
+            private final ModConfigSpec.DoubleValue maxExplosionDamageConfig;
+            private final ModConfigSpec.BooleanValue setFireConfig;
+            private final ModConfigSpec.IntValue fullChargeTicksConfig;
+            private final ModConfigSpec.IntValue cooldownTicksConfig;
 
             // Runtime variables
-            public double cannonMinDirectDamage;
-            public double cannonMaxDirectDamage;
-            public double cannonMinExplosionDamage;
-            public double cannonMaxExplosionDamage;
-            public boolean cannonSetFire;
-            public int cannonFullChargeTicks;
-            public int cannonCooldownTicks;
+            public float minDirectDamage;
+            public float maxDirectDamage;
+            public float minExplosionDamage;
+            public float maxExplosionDamage;
+            public boolean setFire;
+            public int fullChargeTicks;
+            public int cooldownTicks;
 
             private Cannon(ModConfigSpec.Builder builder) {
                 builder.push("Cannon");
 
-                this.minDirectDamage = builder
+                this.minDirectDamageConfig = builder
                         .comment("Minimum direct damage dealt by the cannon's fireball")
+                        .translation("rynosextras.configuration.cannonMinDirectDamage")
                         .defineInRange("cannonMinDirectDamage", 6.0, 0.0, 1000.0);
-                this.maxDirectDamage = builder
+                this.maxDirectDamageConfig = builder
                         .comment("Maximum direct damage dealt by the cannon's fireball")
+                        .translation("rynosextras.configuration.cannonMaxDirectDamage")
                         .defineInRange("cannonMaxDirectDamage", 18.0, 0.0, 1000.0);
 
-                this.minExplosionDamage = builder
+                this.minExplosionDamageConfig = builder
                         .comment("Minimum explosion damage dealt by the cannon's fireball")
+                        .translation("rynosextras.configuration.cannonMinExplosionDamage")
                         .defineInRange("cannonMinExplosionDamage", 1.5, 0.0, 1000.0);
-                this.maxExplosionDamage = builder
+                this.maxExplosionDamageConfig = builder
                         .comment("Maximum explosion damage dealt by the cannon's fireball")
+                        .translation("rynosextras.configuration.cannonMaxExplosionDamage")
                         .defineInRange("cannonMaxExplosionDamage", 4.0, 0.0, 1000.0);
 
-                this.setFire = builder
+                this.setFireConfig = builder
                         .comment("Should the cannon's fireball set fire to terrain?")
+                        .translation("rynosextras.configuration.cannonSetFire")
                         .define("cannonSetFire", true);
 
-                this.fullChargeTicks = builder
+                this.fullChargeTicksConfig = builder
                         .comment("Time to fully charge a shot in ticks")
+                        .translation("rynosextras.configuration.cannonFullChargeTicks")
                         .defineInRange("cannonFullChargeTicks", 40, 0, 72000);
-                this.cooldownTicks = builder
+                this.cooldownTicksConfig = builder
                         .comment("Cooldown between cannon launches in ticks")
+                        .translation("rynosextras.configuration.cannonCooldownTicks")
                         .defineInRange("cannonCooldownTicks", 10, 0, 72000);
 
                 builder.pop();
             }
 
             private void bake() {
-                this.cannonMinDirectDamage = this.minDirectDamage.get();
-                this.cannonMaxDirectDamage = this.maxDirectDamage.get();
-                this.cannonMinExplosionDamage = this.minExplosionDamage.get();
-                this.cannonMaxExplosionDamage = this.maxExplosionDamage.get();
-                this.cannonSetFire = this.setFire.get();
-                this.cannonFullChargeTicks = this.fullChargeTicks.get();
-                this.cannonCooldownTicks = this.cooldownTicks.get();
+                float rawMinDirect = this.minDirectDamageConfig.get().floatValue();
+                float rawMaxDirect = this.maxDirectDamageConfig.get().floatValue();
+                this.minDirectDamage = Math.min(rawMinDirect, rawMaxDirect);
+                this.maxDirectDamage = Math.max(rawMinDirect, rawMaxDirect);
+
+                float rawMinExplosion = this.minExplosionDamageConfig.get().floatValue();
+                float rawMaxExplosion = this.maxExplosionDamageConfig.get().floatValue();
+                this.minExplosionDamage = Math.min(rawMinExplosion, rawMaxExplosion);
+                this.maxExplosionDamage = Math.max(rawMinExplosion, rawMaxExplosion);
+
+                this.setFire = this.setFireConfig.get();
+                this.fullChargeTicks = this.fullChargeTicksConfig.get();
+                this.cooldownTicks = this.cooldownTicksConfig.get();
             }
         }
     }

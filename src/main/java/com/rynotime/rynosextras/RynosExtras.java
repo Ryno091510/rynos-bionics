@@ -17,11 +17,14 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredHolder; // Changes from Supplier to DeferredHolder
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 @Mod("rynosextras")
@@ -54,11 +57,16 @@ public class RynosExtras {
                             .updateInterval(10)
                             .build("bionic_fireball"));
 
-    public RynosExtras(IEventBus modEventBus) {
+    public RynosExtras(IEventBus modEventBus, ModContainer modContainer) {
         ENTITY_TYPES.register(modEventBus); // Mounts the corrected entity registry
         ITEMS.register(modEventBus);
         ModAttachments.register(modEventBus);
         ModDataComponents.register(modEventBus);
+
+        // Register server config and bake listeners
+        modContainer.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
+        modEventBus.addListener(this::onConfigLoading);
+        modEventBus.addListener(this::onConfigReloading);
 
         modEventBus.addListener(RegisterPayloadHandlersEvent.class, event -> {
             var registrar = event.registrar("1.0.0");
@@ -78,6 +86,18 @@ public class RynosExtras {
         });
 
         modEventBus.addListener(this::addCreative);
+    }
+
+    private void onConfigLoading(ModConfigEvent.Loading event) {
+        if (event.getConfig().getSpec() == ServerConfig.SPEC) {
+            ServerConfig.bake();
+        }
+    }
+
+    private void onConfigReloading(ModConfigEvent.Reloading event) {
+        if (event.getConfig().getSpec() == ServerConfig.SPEC) {
+            ServerConfig.bake();
+        }
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {

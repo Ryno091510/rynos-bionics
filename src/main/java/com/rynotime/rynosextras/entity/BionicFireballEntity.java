@@ -1,6 +1,7 @@
 package com.rynotime.rynosextras.entity;
 
 import com.rynotime.rynosextras.RynosExtras;
+import com.rynotime.rynosextras.ServerConfig;
 
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -74,6 +75,8 @@ public class BionicFireballEntity extends AbstractHurtingProjectile implements I
     protected void onHit(HitResult result) {
         super.onHit(result);
         if (!this.level().isClientSide) {
+            var cannonConfig = ServerConfig.INSTANCE.arm.cannon;
+
             ExplosionDamageCalculator calculator = new ExplosionDamageCalculator() {
                 @Override
                 public float getEntityDamageAmount(Explosion explosion, Entity entity) {
@@ -89,7 +92,7 @@ public class BionicFireballEntity extends AbstractHurtingProjectile implements I
                 calculator,
                 this.getX(), this.getY(), this.getZ(),
                 this.explosionPower,
-                true,
+                cannonConfig.setFire,
                 Level.ExplosionInteraction.MOB
             );
             this.discard();

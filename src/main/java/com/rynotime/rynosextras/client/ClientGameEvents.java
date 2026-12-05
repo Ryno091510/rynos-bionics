@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.rynotime.rynosextras.RynosExtras;
+import com.rynotime.rynosextras.ServerConfig;
 import com.rynotime.rynosextras.client.model.BionicArmModel;
 import com.rynotime.rynosextras.client.render.BionicArmLayer;
 import com.rynotime.rynosextras.item.ArmMode;
@@ -202,13 +203,19 @@ public class ClientGameEvents {
 
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
+        
+        Minecraft mc = Minecraft.getInstance();
+        Player player = mc.player;
+
+        armTickProcess(mc, player, event);
+    }
+
+    private static void armTickProcess(Minecraft mc, Player player, ClientTickEvent.Post event) {
+
         if (!PLAYER_RECOIL_TICKS.isEmpty()) {
             PLAYER_RECOIL_TICKS.replaceAll((id, ticks) -> ticks - 1);
             PLAYER_RECOIL_TICKS.values().removeIf(ticks -> ticks <= 0);
         }
-
-        Minecraft mc = Minecraft.getInstance();
-        Player player = mc.player;
 
         if (player == null || mc.screen != null) {
             chargeTicks = 0;
@@ -243,6 +250,7 @@ public class ClientGameEvents {
         }
         switch (mode) {
             case CANNON -> {
+                var cannonConfig = ServerConfig.INSTANCE.arm.cannon;
                 if (!useKeyDown) {
                     if (isCharging && chargeTicks > 0) {
                         PacketDistributor.sendToServer(new FireCannonPayload(chargeTicks));
@@ -257,8 +265,8 @@ public class ClientGameEvents {
                     setChargingState(true, true);
                 }
                 if (isCharging) {
-                    chargeTicks = Math.min(chargeTicks + 1, FireCannonPayload.CANNON_FULL_CHARGE_TICKS);
-                    int percent = (int) ((chargeTicks / (float) FireCannonPayload.CANNON_FULL_CHARGE_TICKS) * 100);
+                    chargeTicks = Math.min(chargeTicks + 1, cannonConfig.fullChargeTicks);
+                    int percent = (int) ((chargeTicks / (float) cannonConfig.fullChargeTicks) * 100);
                     player.displayClientMessage(Component.literal("Charge: ").withStyle(ChatFormatting.AQUA)
                             .append(Component.literal(percent + "%").withStyle(ChatFormatting.GRAY)), true);
                 }
