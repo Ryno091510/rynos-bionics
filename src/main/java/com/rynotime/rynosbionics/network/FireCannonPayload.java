@@ -1,7 +1,7 @@
 package com.rynotime.rynosbionics.network;
 
 import com.rynotime.rynosbionics.RynosBionics;
-import com.rynotime.rynosbionics.ServerConfig;
+import com.rynotime.rynosbionics.config.ServerConfig;
 import com.rynotime.rynosbionics.entity.BionicFireballEntity;
 import com.rynotime.rynosbionics.item.ArmMode;
 import com.rynotime.rynosbionics.item.BionicArmItem;

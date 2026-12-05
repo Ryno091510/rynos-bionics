@@ -2,6 +2,8 @@ package com.rynotime.rynosbionics.item;
 
 import java.util.List;
 
+import com.rynotime.rynosbionics.config.ServerConfig;
+import static com.rynotime.rynosbionics.config.ServerConfig.Arm.Shield.StunBehaviors;
 import com.rynotime.rynosbionics.registry.ModDataComponents;
 
 import net.minecraft.ChatFormatting;
@@ -31,15 +33,21 @@ public class BionicArmItem extends Item {
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
+        var shieldConfig = ServerConfig.INSTANCE.arm.shield;
         if (!level.isClientSide() && entity instanceof Player player) {
-            if (getMode(stack) == ArmMode.SHIELD && player.getCooldowns().isOnCooldown(this)) {
+            if (getMode(stack) == ArmMode.SHIELD && player.getCooldowns().isOnCooldown(this)
+                    && shieldConfig.stunBehavior != StunBehaviors.STUN_FULL_ARM) {
                 // Check if the cooldown is longer than your normal 20-tick Cannon/Thruster
                 // cooldowns
                 int cooldownTicks = getRemainingCooldownTicks(player, this);
 
-                if (cooldownTicks > 40) {
+                if (cooldownTicks > 30) {
                     player.getCooldowns().removeCooldown(this);
-                    stack.set(ModDataComponents.SHIELD_COOLDOWN_TICKS, cooldownTicks);
+
+                    if (shieldConfig.stunBehavior == StunBehaviors.STUN_SHIELD_ONLY) {
+                        stack.set(ModDataComponents.SHIELD_COOLDOWN_TICKS,
+                                (shieldConfig.stunCooldownTicks == 0 ? cooldownTicks : shieldConfig.stunCooldownTicks));
+                    }
                 }
             }
 
@@ -57,6 +65,11 @@ public class BionicArmItem extends Item {
                 } else {
                     stack.set(ModDataComponents.THRUSTER_RECHARGE_TICKS, ticks);
                 }
+            }
+
+            if (charges > MAX_THRUSTER_CHARGES) {
+                stack.set(ModDataComponents.THRUSTER_CHARGES, MAX_THRUSTER_CHARGES);
+                stack.set(ModDataComponents.THRUSTER_RECHARGE_TICKS, 0);
             }
         }
     }

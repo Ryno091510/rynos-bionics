@@ -6,6 +6,7 @@
   "rynosbionics.configuration.section.rynosbionics.server.toml.title": "Server Settings",
 
   "rynosbionics.configuration.Arm": "Bionic Arm",
+
   "rynosbionics.configuration.Cannon": "Cannon Mode",
   "rynosbionics.configuration.cannonMinDirectDamage": "Min Direct Damage",
   "rynosbionics.configuration.cannonMaxDirectDamage": "Max Direct Damage",
@@ -15,7 +16,14 @@
   "rynosbionics.configuration.cannonFullChargeTicks": "Full Charge Time (Ticks)",
   "rynosbionics.configuration.cannonCooldownTicks": "Launch Cooldown (Ticks)",
 
+  "rynosbionics.configuration.Shield": "Shield Mode",
+  "rynosbionics.configuration.shieldStunBehavior": "Stun Behavior",
+  "rynosbionics.configuration.shieldStunBehavior.noStun": "No Stun",
+  "rynosbionics.configuration.shieldStunBehavior.stunShieldOnly": "Stun Shield Only",
+  "rynosbionics.configuration.shieldStunBehavior.stunFullArm": "Stun Full Arm",
+  "rynosbionics.configuration.shieldStunCooldownTicks": "Stun Cooldown (Ticks)",
+
   "item.rynosbionics.bionic_arm": "Bionic Arm",
-  "key.rynosbionics.switch_arm_mode": "Switch Arm Mode",
-  "key.categories.rynosbionics": "Ryno's Bionics Keybinds"
+  "key.categories.rynosbionics": "Ryno's Bionics Keybinds",
+  "key.rynosbionics.switch_arm_mode": "Switch Arm Mode"
 }

@@ -1,6 +1,9 @@
-package com.rynotime.rynosbionics;
+package com.rynotime.rynosbionics.config;
 
+import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.common.TranslatableEnum;
+
 import org.apache.commons.lang3.tuple.Pair;
 
 public class ServerConfig {
@@ -25,15 +28,18 @@ public class ServerConfig {
 
     public static class Arm {
         public final Cannon cannon;
+        public final Shield shield;
 
         private Arm(ModConfigSpec.Builder builder) {
             builder.push("Arm");
             this.cannon = new Cannon(builder);
+            this.shield = new Shield(builder);
             builder.pop();
         }
 
         private void bake() {
             this.cannon.bake();
+            this.shield.bake();
         }
 
         public static class Cannon {
@@ -48,9 +54,12 @@ public class ServerConfig {
             // Runtime variables
             public float minDirectDamage;
             public float maxDirectDamage;
+
             public float minExplosionDamage;
             public float maxExplosionDamage;
+
             public boolean setFire;
+
             public int fullChargeTicks;
             public int cooldownTicks;
 
@@ -83,7 +92,7 @@ public class ServerConfig {
                 this.fullChargeTicksConfig = builder
                         .comment("Time to fully charge a shot in ticks")
                         .translation("rynosbionics.configuration.cannonFullChargeTicks")
-                        .defineInRange("cannonFullChargeTicks", 40, 0, 72000);
+                        .defineInRange("cannonFullChargeTicks", 40, 1, 72000);
                 this.cooldownTicksConfig = builder
                         .comment("Cooldown between cannon launches in ticks")
                         .translation("rynosbionics.configuration.cannonCooldownTicks")
@@ -106,6 +115,58 @@ public class ServerConfig {
                 this.setFire = this.setFireConfig.get();
                 this.fullChargeTicks = this.fullChargeTicksConfig.get();
                 this.cooldownTicks = this.cooldownTicksConfig.get();
+            }
+        }
+
+        public static class Shield {
+
+            public enum StunBehaviors implements TranslatableEnum {
+                NO_STUN("rynosbionics.configuration.shieldStunBehavior.noStun"),
+                STUN_SHIELD_ONLY("rynosbionics.configuration.shieldStunBehavior.stunShieldOnly"),
+                STUN_FULL_ARM("rynosbionics.configuration.shieldStunBehavior.stunFullArm");
+
+                private final String translationKey;
+
+                StunBehaviors(String translationKey) {
+                    this.translationKey = translationKey;
+                }
+
+                @Override
+                public Component getTranslatedName() {
+                    return Component.translatable(this.translationKey);
+                }
+            }
+
+            private final ModConfigSpec.EnumValue<StunBehaviors> stunBehaviorConfig;
+
+            private final ModConfigSpec.IntValue stunCooldownTicksConfig;
+
+            // Runtime variables
+            public StunBehaviors stunBehavior;
+
+            public int stunCooldownTicks;
+
+            private Shield(ModConfigSpec.Builder builder) {
+                builder.push("Shield");
+
+                this.stunBehaviorConfig = builder
+                        .comment("The arm's behavior when the shield is stunned (such as when an axe hits it)")
+                        .translation("rynosbionics.configuration.shieldStunBehavior")
+                        .defineEnum("shieldStunBehavior", StunBehaviors.STUN_SHIELD_ONLY);
+
+                this.stunCooldownTicksConfig = builder
+                        .comment(
+                                "Cooldown when the shield is stunned (use 0 to take the default stun cooldown for the weapon,only used when the stun behavior is set to 'Stun Shield Only')")
+                        .translation("rynosbionics.configuration.shieldStunCooldownTicks")
+                        .defineInRange("shieldStunCooldownTicks", 0, 0, 72000);
+
+                builder.pop();
+            }
+
+            private void bake() {
+                this.stunBehavior = this.stunBehaviorConfig.get();
+
+                this.stunCooldownTicks = this.stunCooldownTicksConfig.get();
             }
         }
     }

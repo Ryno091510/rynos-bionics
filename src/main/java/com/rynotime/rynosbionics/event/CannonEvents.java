@@ -1,7 +1,7 @@
 package com.rynotime.rynosbionics.event;
 
 import com.rynotime.rynosbionics.RynosBionics;
-import com.rynotime.rynosbionics.ServerConfig;
+import com.rynotime.rynosbionics.config.ServerConfig;
 import com.rynotime.rynosbionics.registry.ModAttachments;
 
 import net.minecraft.core.particles.ParticleTypes;
